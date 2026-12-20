@@ -239,6 +239,94 @@ dialog figcaption b{color:var(--ink);display:block;margin-bottom:2px}
 .beta-col ul{margin:0;padding-left:18px;color:var(--mut)}
 .beta-col li{margin:0 0 8px}
 .loja-identidade{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+
+/* DESKTOP 20/12 — mão de designer, só PC; mobile intacto */
+@media(min-width:1024px){
+  body{background:
+    radial-gradient(1100px 620px at 88% -6%,rgba(255,90,60,.14),transparent 60%),
+    radial-gradient(1200px 760px at -8% 34%,rgba(139,92,246,.16),transparent 62%),
+    radial-gradient(1000px 640px at 104% 72%,rgba(94,232,110,.07),transparent 60%),
+    var(--bg)}
+  .wrap{width:min(1240px,100% - 64px)}
+  section{padding:92px 0 10px}
+  h2{font-size:3.35rem;letter-spacing:-.01em}
+  .lead{font-size:1.1rem;max-width:74ch;margin-bottom:34px}
+  .echo-note{font-size:1.06rem;max-width:78ch}
+  .posicionamento{font-size:1.6rem;max-width:58ch;margin-bottom:34px}
+  .hero-grid{grid-template-columns:1.08fr .92fr;gap:64px;padding:88px 0 96px}
+  h1{font-size:7.2rem}
+  .tagline{font-size:2.05rem;max-width:24ch;margin:16px 0 12px}
+  .sub{font-size:1.13rem;max-width:54ch;margin-bottom:30px}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .ctas .btn{flex:1 1 auto;padding:16px 26px;font-size:1rem}
+  .ctas .btn-download{flex:1.25 1 auto}
+  .hero-art img{width:min(520px,100%);border-radius:30px}
+  .kanji{margin-top:26px}
+  .echo-grid{gap:24px}
+  .card{transition:transform .2s ease,border-color .2s ease}
+  .card:hover{transform:translateY(-5px);border-color:rgba(177,140,255,.6)}
+  .steps{gap:20px}.step{padding:28px}
+  .showcase{padding:44px 52px 38px;border-radius:32px}
+  .shot-stage{gap:72px;padding-inline:36px}
+  .phone{width:min(385px,32vw)}
+  .shot-copy h3{font-size:2.7rem}
+  .shot-copy p.desc{font-size:1.1rem}
+  .thumb{width:86px}
+  .rituais{gap:18px}.ritual{padding:24px;transition:border-color .2s ease,transform .2s ease}
+  .ritual:hover{border-color:rgba(177,140,255,.6);transform:translateY(-3px)}
+  .why{padding:56px;gap:52px;border-radius:32px}
+  .why img{width:min(400px,100%)}
+  .why p{font-size:1.12rem}
+  .video-slot{max-width:1020px;margin-inline:auto;border-radius:32px}
+  .beta-cols{gap:22px}.beta-col{padding:26px}
+  .shop{gap:22px}.produto{padding:30px;transition:transform .2s ease,border-color .2s ease}
+  .produto:hover{transform:translateY(-4px);border-color:rgba(255,122,77,.85)}
+  details{max-width:880px}
+  .row-ctas{max-width:880px}
+  footer{padding:44px 0 52px;margin-top:40px}
+  .titulo-avatar img{width:68px;height:68px}
+}
+@media(min-width:1500px){
+  .wrap{width:min(1320px,100% - 96px)}
+  h1{font-size:7.8rem}
+}
+
+/* CELULAR DEITADO 20/12 — paisagem baixa se adapta sozinha ao girar */
+@media(orientation:landscape) and (max-height:500px){
+  body{padding-bottom:0}
+  .bottom-bar{display:none}
+  .wrap{width:min(1120px,100% - 40px)}
+  section{padding:44px 0 6px}
+  h2{font-size:2.1rem}
+  .lead{margin-bottom:20px}
+  .hero-grid{grid-template-columns:1.15fr .85fr;align-items:center;gap:36px;padding:34px 0 40px}
+  .hero-art{order:0}.hero-art img{width:min(262px,100%)}
+  h1{font-size:3.4rem}
+  .tagline{font-size:1.35rem;max-width:26ch}
+  .sub{margin-bottom:16px}
+  .beta{margin-bottom:10px}
+  .ctas{display:flex;flex-wrap:wrap;gap:10px}
+  .ctas .btn{flex:1 1 auto;padding:12px 16px;font-size:.86rem;min-height:50px}
+  .kanji{margin-top:14px}
+  .echo-grid{grid-template-columns:repeat(3,1fr);gap:14px}
+  .game-logo-wrap{height:96px}.game-logo{max-height:84px}
+  .echo-portrait{width:74px;height:88px}
+  .banner-say h3{font-size:1.15rem}
+  .steps{grid-template-columns:repeat(3,1fr);gap:12px}
+  .showcase{padding:26px 30px 24px}
+  .shot-stage{grid-template-columns:minmax(240px,1fr) auto;gap:40px}
+  .shot-copy{order:1;text-align:left;margin:0}
+  .phone-wrap{order:2}.phone{width:min(238px,34vw)}
+  .shot-controls{justify-content:flex-start}.shot-progress{margin-inline:0}
+  .thumb{width:58px}
+  .rituais{grid-template-columns:repeat(4,1fr);gap:12px}
+  .why{grid-template-columns:.8fr 1.2fr;padding:32px}
+  .why img{width:min(240px,100%)}
+  .beta-cols{grid-template-columns:repeat(3,1fr);gap:14px}
+  .shop{grid-template-columns:repeat(3,1fr);gap:14px}
+  .video-slot{min-height:260px}
+  .row-ctas{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 <body>
