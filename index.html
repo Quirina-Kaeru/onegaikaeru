@@ -5,7 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Kaeru カエル — app leve e rápido no celular, ao lado do notebook, para TFT, League of Legends e Valorant. Comunidade no Discord e loja digital sempre ativa. Buji kaeru: volta em segurança.">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="canonical" href="https://kaeru.sbs/">
+<meta name="theme-color" content="#0d0620">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kaeru カエル">
+<meta property="og:title" content="Kaeru カエル — teu parceiro de partida">
+<meta property="og:description" content="App leve e rápido no celular, ao lado do notebook, para TFT, League of Legends e Valorant. Comunidade no Discord e loja digital sempre ativa. Buji kaeru: volta em segurança.">
+<meta property="og:url" content="https://kaeru.sbs/">
+<meta property="og:image" content="https://kaeru.sbs/og-kaeru.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <title>Kaeru カエル — teu parceiro de partida</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,7 +64,7 @@ h1 .jp{color:var(--coral);font-style:normal}
   border:2px solid rgba(255,122,77,.45);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 70px rgba(139,92,246,.35)}
 .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ctas .btn-coral{grid-column:1/-1}
-.ctas .btn{padding:12px 8px;font-size:.92rem}
+.ctas .btn{padding:12px 6px;font-size:clamp(.76rem,3.7vw,.92rem);letter-spacing:.02em;white-space:nowrap}
 .beta{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:7px 14px;border-radius:999px;
   border:1.5px solid var(--line);background:rgba(27,15,61,.7);font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .beta i{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);flex:none}
@@ -122,7 +131,7 @@ h2 .hl{color:var(--green)} h2 .hc{color:var(--coral2)} h2 .hv{color:var(--violet
 .showcase{margin-top:28px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1.5px solid var(--line);border-radius:26px;padding:22px 18px 20px}
 .shot-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:440px;margin:0 auto 24px;padding:6px;border:1.5px solid var(--line);border-radius:999px;background:rgba(13,6,32,.65)}
 .shot-tab{appearance:none;border:0;background:transparent;color:var(--mut);min-height:50px;border-radius:999px;font:inherit;font-weight:900;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
-.shot-tab[aria-selected="true"]{background:linear-gradient(135deg,var(--coral2),var(--coral));color:#fff}
+.shot-tab[aria-pressed="true"]{background:linear-gradient(135deg,var(--coral2),var(--coral));color:#fff}
 .shot-stage{display:grid;gap:22px;align-items:center}
 .phone-wrap{order:1;justify-self:center;touch-action:pan-y}
 .phone-button{appearance:none;border:0;padding:0;background:none;cursor:grab;display:block;border-radius:42px}
@@ -198,7 +207,7 @@ footer p{margin:0 0 10px;max-width:78ch}
 .bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:10px;
   padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:rgba(13,6,32,.92);backdrop-filter:blur(10px);border-top:1.5px solid var(--line)}
-.bottom-bar .btn{min-height:52px;padding:10px 8px;font-size:.92rem}
+.bottom-bar .btn{min-height:52px;padding:10px 6px;font-size:clamp(.76rem,3.7vw,.92rem);letter-spacing:.02em;white-space:nowrap}
 @media(min-width:860px){.bottom-bar{display:none}}
 
 dialog{border:2px solid var(--line);border-radius:20px;background:var(--bg2);color:var(--ink);padding:14px;max-width:min(94vw,520px)}
@@ -322,16 +331,18 @@ dialog figcaption b{color:var(--ink);display:block;margin-bottom:2px}
       <div class="step"><b>Joga</b><p>Um olhar, um toque. O próximo passo aparece antes de tu precisar procurar.</p></div>
     </div>
     <div class="showcase" id="showcase">
-      <div class="shot-tabs" role="tablist" aria-label="Telas do app e da comunidade">
-        <button class="shot-tab" type="button" role="tab" id="tab-app" aria-selected="true" data-set="app">NO APP</button>
-        <button class="shot-tab" type="button" role="tab" id="tab-comunidade" aria-selected="false" data-set="comunidade">COMUNIDADE</button>
+      <div class="shot-tabs" role="group" aria-label="Telas do app e da comunidade">
+        <button class="shot-tab" type="button" id="tab-app" aria-pressed="true" data-set="app">NO APP</button>
+        <button class="shot-tab" type="button" id="tab-comunidade" aria-pressed="false" data-set="comunidade">COMUNIDADE</button>
       </div>
       <div class="shot-stage">
-        <div class="shot-copy" aria-live="polite">
+        <div class="shot-copy">
+          <div aria-live="polite">
           <p class="shot-kicker" id="shot-kicker">No app</p>
           <h3 id="shot-title">Início</h3>
           <p class="desc" id="shot-desc">Três jogos num olhar, direto da home.</p>
           <p class="shot-long" id="shot-long"></p>
+          </div>
           <div class="shot-controls">
             <button class="shot-arrow" type="button" id="shot-prev" aria-label="Tela anterior">&#8592;</button>
             <span class="shot-counter" id="shot-counter">1 / 7</span>
@@ -463,7 +474,7 @@ dialog figcaption b{color:var(--ink);display:block;margin-bottom:2px}
     <details id="privacidade">
       <summary>PRIVACIDADE</summary>
       <div class="inner">
-        <p>Esta página não pede cadastro, login nem senha. A demonstração do app também abre sem conta: é só usar.</p>
+        <p>Esta página não pede cadastro, login nem senha. O app também abre sem conta: é só baixar e usar.</p>
         <p>Nunca compartilhe tua senha da Riot — nem aqui, nem no Discord. A staff do Kaeru nunca pede senha, código ou acesso à tua conta. Se algum dia houver login com a conta Riot, ele será pelo caminho oficial da Riot.</p>
         <p>O Kaeru não vende dados pessoais. Qualquer dado de jogo exibido no app serve só pra mostrar o teu próprio perfil e histórico pra ti.</p>
       </div>
@@ -574,7 +585,7 @@ dialog figcaption b{color:var(--ink);display:block;margin-bottom:2px}
     tab.addEventListener('click',function(){
       currentSet=tab.getAttribute('data-set');index=0;
       document.querySelectorAll('.shot-tab').forEach(function(t){
-        t.setAttribute('aria-selected',t===tab?'true':'false');
+        t.setAttribute('aria-pressed',t===tab?'true':'false');
       });
       renderThumbs();render();
     });
@@ -598,8 +609,6 @@ dialog figcaption b{color:var(--ink);display:block;margin-bottom:2px}
   });
   document.getElementById('lightbox-close').addEventListener('click',function(){dlg.close();});
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
-  var fav=document.querySelector('link[rel="icon"]'),brand=document.querySelector('.brand-mini img');
-  if(fav&&brand){fav.href=brand.src;}
   renderThumbs();render();
 })();
 </script>
