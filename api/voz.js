@@ -1,5 +1,7 @@
 // Voz IA do Echo — Kaeru App
 // POST /api/voz { "texto": "..." } -> audio/mpeg
+// Teste de voz (opcional): { "texto": "...", "voz": "fabio-agent" }
+// Só vozes masculinas pt-BR da lista abaixo; qualquer outra é ignorada.
 // Chave da Speechify só no servidor (variável SPEECHIFY_API_KEY na Vercel).
 // Cache de frases repetidas + limite por aparelho pra proteger a cota grátis.
 // NENHUMA chave real neste arquivo — só nomes de variáveis de ambiente.
@@ -10,6 +12,12 @@ const MAX_TEXTO = 320;
 const LIMITE_HORA = 240; // dicas por hora por aparelho, folgado pra partida
 const MAX_CACHE = 500;
 const TIMEOUT_MS = 8_000; // provedor lento não segura a dica: app cai pra voz do aparelho
+// Vozes nativas pt-BR recomendadas pela Speechify (staff picks).
+// geffen_32, o padrão anterior, é voz en-US lendo português: saiu.
+// Padrão novo: Fábio. Thiago e Wesley entram só pra amostra comparada
+// com a mesma frase; depois do veredito, fica só a escolhida.
+const VOZ_PADRAO = "fabio-agent";
+const VOZES_TESTE = new Set(["fabio-agent", "thiago", "wesley"]);
 
 function limiteOk(ip) {
   const agora = Date.now();
@@ -29,7 +37,7 @@ function limiteOk(ip) {
   return atual.count <= LIMITE_HORA;
 }
 
-function lerTexto(req) {
+function lerPedido(req) {
   // A Vercel entrega objeto quando o Content-Type é JSON; se vier
   // string (cliente sem o header certo), tenta interpretar igual.
   let corpo = req.body;
@@ -37,13 +45,15 @@ function lerTexto(req) {
     try {
       corpo = JSON.parse(corpo);
     } catch {
-      return "";
+      return { texto: "", vozPedida: "" };
     }
   }
-  if (!corpo || typeof corpo.texto !== "string") return "";
+  if (!corpo || typeof corpo.texto !== "string") return { texto: "", vozPedida: "" };
   // Normaliza espaços e tira caracteres de controle: a mesma frase
   // com espaço duplo reaproveita o cache em vez de pagar de novo.
-  return corpo.texto.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
+  const texto = corpo.texto.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
+  const vozPedida = typeof corpo.voz === "string" ? corpo.voz.trim() : "";
+  return { texto, vozPedida };
 }
 
 function ipDoPedido(req) {
@@ -61,12 +71,19 @@ export default async function handler(req, res) {
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).json({ erro: "metodo" });
 
-  const texto = lerTexto(req);
+  const { texto, vozPedida } = lerPedido(req);
   if (!texto || texto.length > MAX_TEXTO) {
     return res.status(400).json({ erro: "texto" });
   }
 
-  const voz = process.env.SPEECHIFY_VOICE_ID || "geffen_32";
+  // Pedido de teste só vale dentro da lista pt-BR; fora dela, vale a
+  // voz configurada no servidor ou o padrão brasileiro.
+  const vozConfigurada = process.env.SPEECHIFY_VOICE_ID;
+  const voz = VOZES_TESTE.has(vozPedida)
+    ? vozPedida
+    : vozConfigurada && vozConfigurada !== "geffen_32"
+      ? vozConfigurada
+      : VOZ_PADRAO;
   // A voz entra na chave: trocar SPEECHIFY_VOICE_ID não serve áudio
   // da voz antiga que ficou numa instância quente.
   const chaveCache = `${voz}\n${texto}`;
