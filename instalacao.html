@@ -1,12 +1,49 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Instalação — Kaeru Beta 1.0</title><meta name="description" content="Como instalar o Kaeru Beta 1.0, por que o Android avisa sobre APK externo e como verificar a origem e o SHA256."><link rel="icon" href="/favicon.png"><style>body{font-family:system-ui,sans-serif;background:#0d0a18;color:#f2efff;margin:0;line-height:1.65}main{max-width:820px;margin:auto;padding:32px 20px 64px}a{color:#b79cff}code{word-break:break-all;background:#1c1633;padding:2px 6px;border-radius:6px}footer{border-top:1px solid #352b55;margin-top:40px;padding-top:20px;color:#c9c2e6}</style></head><body><main>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instalação — Kaeru Beta 1.0 (Android + PC Connector)</title>
+<meta name="description" content="Como instalar o Kaeru Beta 1.0: requisitos, por que o Android avisa sobre APK externo, SHA-256, pareamento com o PC Connector e solução de problemas.">
+<link rel="canonical" href="https://kaeru.sbs/instalacao"><meta name="robots" content="index,follow"><meta name="theme-color" content="#0d0620"><link rel="icon" href="/favicon.png">
+<meta property="og:title" content="Instalação — Kaeru Beta 1.0"><meta property="og:description" content="Requisitos, alerta do Android, SHA-256 e pareamento, passo a passo."><meta property="og:url" content="https://kaeru.sbs/instalacao"><meta property="og:image" content="https://kaeru.sbs/og-kaeru.jpg">
+<style>body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#0d0a18;color:#f2efff;margin:0;line-height:1.65}
+main{max-width:860px;margin:auto;padding:32px 20px 64px}a{color:#b79cff}h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:.2em 0}h2{margin-top:1.6em}
+.lead{font-size:1.12rem;color:#d9d2f5}.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.chips li{border:1px solid #4a3a7d;border-radius:999px;padding:6px 12px}.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
+.btn{display:inline-block;padding:14px 20px;border-radius:14px;font-weight:800;text-decoration:none;color:#fff;background:linear-gradient(135deg,#37c84f,#1fae4e)}
+.btn.alt{background:linear-gradient(135deg,#7c4dff,#5b3df0)}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #352b55;padding:10px;text-align:left;vertical-align:top}
+code{word-break:break-all;background:#1c1633;padding:2px 6px;border-radius:6px}footer{border-top:1px solid #352b55;margin-top:44px;padding-top:20px;color:#c9c2e6;font-size:.92rem}
+nav.jogos{display:flex;gap:14px;flex-wrap:wrap}</style></head><body><main>
 <p><a href="/">← Kaeru</a></p><h1>Instalação do Kaeru Beta 1.0</h1>
-<p>O beta vem num zip com o APK Android, o PC Connector para Windows e o guia de conexão. Baixe só pelo link oficial em <a href="https://kaeru.sbs/">kaeru.sbs</a>: <a href="https://drive.google.com/file/d/1oBBle8GXUlyQYXGeS4DF_E8MsgOe7A7u/view?usp=sharing">baixar o Beta 1.0</a>.</p>
-<h2>Por que o Android avisa?</h2><p>O APK do beta ainda não vem da Play Store. Por isso o Android pode mostrar um alerta de segurança e pedir permissão para instalar apps de fora da loja. Isso é o comportamento normal do sistema para qualquer APK externo — o aviso não significa, sozinho, que o arquivo é vírus, mas significa que você deve conferir a origem antes de aceitar. Quem decide é você.</p>
-<h2>Confira a origem</h2><ul><li>Baixe somente a partir do kaeru.sbs, o endereço oficial da marca.</li><li>Não instale cópias recebidas por terceiros ou sites de APK.</li><li>Confira o SHA256 dos arquivos do beta atual (atualizado em 22/12/2026):</li></ul>
+<p class="lead">O beta vem num zip com o APK Android, o PC Connector para Windows e o guia de conexão. Baixe só pelo link oficial em <a href="https://kaeru.sbs/">kaeru.sbs</a>.</p>
+<div class="ctas"><a class="btn" href="https://drive.google.com/file/d/1oBBle8GXUlyQYXGeS4DF_E8MsgOe7A7u/view?usp=sharing" target="_blank" rel="noopener" data-metric="download">BAIXAR O BETA 1.0</a>
+<a class="btn alt" href="https://discord.gg/wSYqN35at" target="_blank" rel="noopener" data-metric="discord">AJUDA NO DISCORD</a></div>
+<h2>Informações técnicas</h2>
+<table><tr><th>Versão</th><td>Kaeru Beta 1.0 — atualizado em 22/12/2026</td></tr>
+<tr><th>Pacote</th><td>ZIP 9,4 MB (APK + PC Connector + guia)</td></tr>
+<tr><th>App</th><td>Kaeru.apk — 6,2 MB · Android 7.0 ou mais novo</td></tr>
+<tr><th>PC Connector</th><td>Windows 10/11, 64 bits · arquivo único, não instala nada</td></tr>
+<tr><th>Rede</th><td>Celular e PC na mesma rede Wi-Fi de casa para parear</td></tr>
+<tr><th>Cadastro</th><td>Nenhum para conhecer. O Kaeru nunca pede senha da Riot ou de qualquer conta.</td></tr></table>
+<h2>Por que o Android avisa?</h2>
+<p>O APK do beta ainda não vem da Play Store. Por isso o Android pode mostrar um alerta de segurança (Play Protect) e pedir permissão para instalar apps de fora da loja. Isso é o comportamento normal do sistema para qualquer APK externo — o aviso não significa, sozinho, que o arquivo é vírus, mas significa que você deve conferir a origem antes de aceitar. Quem decide é você.</p>
+<h2>Confira a origem (SHA-256)</h2>
+<ul><li>Baixe somente a partir do kaeru.sbs, o endereço oficial da marca.</li>
+<li>Não instale cópias recebidas por terceiros ou sites de APK.</li>
+<li>Confira o SHA-256 dos arquivos do beta atual (22/12/2026):</li></ul>
 <p>Kaeru.apk<br><code>687f1930342491b3b38f4c6475dc3e60b4a2b2eca829302c6b7244c9f1541925</code></p>
 <p>Kaeru-PC-Connector.exe<br><code>7a56294814a6cee4d0fd1fec5dd7289651db0b4f5cd393830286a5d519196ceb</code></p>
-<p>Se o hash não bater, não instale: baixe de novo pelo site oficial e avise a gente no <a href="https://discord.gg/wSYqN35at">Discord</a> ou em <a href="mailto:contato@kaeru.sbs">contato@kaeru.sbs</a>.</p>
-<h2>Passo a passo</h2><ol><li>Baixe e abra o zip do Beta 1.0.</li><li>No celular, instale o Kaeru.apk e aceite a permissão que o Android pedir.</li><li>No Windows, abra o PC Connector — ele não instala nada, é um arquivo só.</li><li>No app: MAIS → PC → CONECTAR AO PC, e digite endereço + código de 6 dígitos. Depois conecta sozinho na mesma Wi-Fi.</li></ol>
+<p>No Windows, confira com o PowerShell: <code>Get-FileHash .\Kaeru-PC-Connector.exe</code>. Se o hash não bater, não instale: baixe de novo pelo site oficial e avise a gente no <a href="https://discord.gg/wSYqN35at">Discord</a> ou em <a href="mailto:contato@kaeru.sbs">contato@kaeru.sbs</a>.</p>
+<h2>Passo a passo — celular</h2>
+<ol><li>Baixe e abra o zip do Beta 1.0.</li><li>Toque em <b>Kaeru.apk</b> e aceite a permissão que o Android pedir para instalar desta fonte.</li>
+<li>Se o Play Protect perguntar, confira se o arquivo veio do kaeru.sbs e o SHA-256 acima antes de continuar.</li>
+<li>Depois de instalar, você pode revogar a permissão de instalar apps desconhecidos nas configurações do Android — o Kaeru continua funcionando.</li></ol>
+<h2>Passo a passo — PC e pareamento</h2>
+<ol><li>No Windows, abra o <b>Kaeru-PC-Connector.exe</b> — ele não instala nada, é um arquivo só. Se o SmartScreen avisar (executável ainda sem assinatura paga), confira o SHA-256 acima antes de decidir.</li>
+<li>No app: <b>MAIS → PC → CONECTAR AO PC</b>, e digite endereço + código de 6 dígitos mostrados pelo Connector.</li>
+<li>Depois conecta sozinho na mesma Wi-Fi. Fechou a janela do Connector, desligou tudo: nada fica rodando escondido.</li></ol>
+<h2>Se algo travar</h2>
+<ul><li><b>Não conecta:</b> confirme celular e PC na mesma Wi-Fi de casa (não rede de visitante), Connector aberto e código digitado de novo.</li>
+<li><b>Firewall do Windows perguntou:</b> permita só em rede privada/doméstica.</li>
+<li><b>Atualizar:</b> baixe o zip novo pelo kaeru.sbs e instale por cima; o <a href="/changelog.html">histórico de versões</a> diz o que mudou e os problemas conhecidos.</li>
+<li><b>Desinstalar:</b> apague o app no Android e o arquivo do Connector no PC. Sem cadastro, sem resíduo de conta.</li></ul>
 <p>Nunca compartilhe sua senha da Riot ou de qualquer conta. O Kaeru nunca pede senha.</p>
-<footer><p>Kaeru isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p><p><a href="/privacidade.html">Privacidade</a> · <a href="/changelog.html">Histórico de versões</a> · <a href="https://discord.gg/wSYqN35at">Discord</a></p></footer>
-</main></body></html>
+<footer><p>Kaeru isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p><p><a href="/privacidade.html">Privacidade</a> · <a href="/changelog.html">Histórico de versões</a> · <a href="/tft.html">Echo TFT</a> · <a href="/lol.html">Echo LoL</a> · <a href="/valorant.html">Echo Valorant</a> · <a href="https://discord.gg/wSYqN35at">Discord</a></p></footer>
+</main><script src="/metricas.js" defer></script></body></html>
