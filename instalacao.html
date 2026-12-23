@@ -9,7 +9,7 @@ main{max-width:860px;margin:auto;padding:32px 20px 64px}a{color:#b79cff}h1{font-
 .chips li{border:1px solid #4a3a7d;border-radius:999px;padding:6px 12px}.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
 .btn{display:inline-block;padding:14px 20px;border-radius:14px;font-weight:800;text-decoration:none;color:#fff;background:linear-gradient(135deg,#37c84f,#1fae4e)}
 .btn.alt{background:linear-gradient(135deg,#7c4dff,#5b3df0)}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #352b55;padding:10px;text-align:left;vertical-align:top}
-code{word-break:break-all;background:#1c1633;padding:2px 6px;border-radius:6px}footer{border-top:1px solid #352b55;margin-top:44px;padding-top:20px;color:#c9c2e6;font-size:.92rem}
+code{word-break:break-all;background:#1c1633;padding:2px 6px;border-radius:6px}figure{margin:22px 0}figure img{max-width:min(100%,420px);height:auto;border-radius:18px;border:1px solid #4a3a7d;display:block}figcaption{color:#c9c2e6;font-size:.92rem;margin-top:8px}footer{border-top:1px solid #352b55;margin-top:44px;padding-top:20px;color:#c9c2e6;font-size:.92rem}
 nav.jogos{display:flex;gap:14px;flex-wrap:wrap}</style></head><body><main>
 <p><a href="/">← Kaeru</a></p><h1>Instalação do Kaeru Beta 1.0</h1>
 <p class="lead">O beta vem num zip com o APK Android, o Kaeru PC Connector pra Windows e o LEIA-ME. Baixa só pelo link oficial em <a href="https://kaeru.sbs/">kaeru.sbs</a>.</p>
@@ -19,7 +19,8 @@ nav.jogos{display:flex;gap:14px;flex-wrap:wrap}</style></head><body><main>
 <table><tr><th>Versão</th><td>Kaeru Beta 1.0 — atualizado em 22/12/2026</td></tr>
 <tr><th>Pacote</th><td>ZIP 9,4 MB (APK + Kaeru PC Connector + LEIA-ME)</td></tr>
 <tr><th>App</th><td>Kaeru.apk — 6,2 MB · Android 7.0 ou mais novo</td></tr>
-<tr><th>Kaeru PC Connector</th><td>Windows 10/11, 64 bits · arquivo único, não instala nada</td></tr>
+<tr><th>Compilação</th><td>APK 4.6 · código 37</td></tr>
+<tr><th>Kaeru PC Connector</th><td>Windows 10/11, 64 bits · aplicativo portátil para Windows. Não precisa de instalação: basta abrir o arquivo e parear com teu celular</td></tr>
 <tr><th>Rede</th><td>Celular e PC na mesma rede Wi-Fi de casa para parear</td></tr>
 <tr><th>Cadastro</th><td>Nenhum para conhecer. O Kaeru nunca pede senha da Riot ou de qualquer conta.</td></tr></table>
 <h2>Por que o Android avisa?</h2>
@@ -35,15 +36,17 @@ nav.jogos{display:flex;gap:14px;flex-wrap:wrap}</style></head><body><main>
 <ol><li>Baixa e abre o zip do Beta 1.0.</li><li>Toca em <b>Kaeru.apk</b> e aceita a permissão que o Android pedir para instalar desta fonte.</li>
 <li>Se o Play Protect perguntar, confere se o arquivo veio do kaeru.sbs e o SHA-256 acima antes de continuar.</li>
 <li>Depois de instalar, tu pode revogar a permissão de instalar apps desconhecidos nas configurações do Android — o Kaeru continua funcionando.</li></ol>
+<figure><img src="/instalacao-app-inicio.webp" alt="Tela inicial do Kaeru App, com os três jogos" loading="lazy" width="903" height="1200"><figcaption>Depois de instalar, é esta a tela inicial do Kaeru App: os três jogos num olhar.</figcaption></figure>
 <h2>Passo a passo — PC e pareamento</h2>
-<ol><li>No Windows, abre o <b>Kaeru-PC-Connector.exe</b> — ele não instala nada, é um arquivo só. Se o SmartScreen avisar (executável ainda sem assinatura paga), confere o SHA-256 acima antes de decidir.</li>
+<ol><li>No Windows, abre o <b>Kaeru-PC-Connector.exe</b> — é um aplicativo portátil e não precisa de instalação. Se o SmartScreen avisar (executável ainda sem assinatura paga), confere o SHA-256 acima antes de decidir.</li>
 <li>No app: <b>MAIS → PC → CONECTAR AO PC</b>, e digita endereço + código de 6 dígitos mostrados pelo Connector.</li>
 <li>Depois conecta sozinho na mesma Wi-Fi. Fechou a janela do Connector, desligou tudo: nada fica rodando escondido.</li></ol>
+<figure><img src="/instalacao-app-call.webp" alt="Tela do Kaeru App durante uma chamada" loading="lazy" width="903" height="1200"><figcaption>Com o pareamento feito, o celular vira o parceiro de partida ao lado do PC.</figcaption></figure>
 <h2>Se algo travar</h2>
 <ul><li><b>Não conecta:</b> confere celular e PC na mesma Wi-Fi de casa (não rede de visitante), Connector aberto e código digitado de novo.</li>
 <li><b>Firewall do Windows perguntou:</b> permite só em rede privada/doméstica.</li>
-<li><b>Atualizar:</b> baixa o zip novo pelo kaeru.sbs e instala por cima; o <a href="/changelog.html">histórico de versões</a> diz o que mudou e os problemas conhecidos.</li>
+<li><b>Atualizar:</b> baixa o zip novo pelo kaeru.sbs e instala por cima; o <a href="/changelog">histórico de versões</a> diz o que mudou e os problemas conhecidos.</li>
 <li><b>Desinstalar:</b> apaga o app no Android e o arquivo do Connector no PC. Sem cadastro, sem resíduo de conta.</li></ul>
 <p>Nunca compartilha tua senha da Riot ou de qualquer conta. O Kaeru nunca pede senha.</p>
-<footer><p>Kaeru isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p><p><a href="/privacidade.html">Privacidade</a> · <a href="/changelog.html">Histórico de versões</a> · <a href="/tft.html">Echo TFT</a> · <a href="/lol.html">Echo LoL</a> · <a href="/valorant.html">Echo Valorant</a> · <a href="https://discord.gg/wSYqN35at">Discord</a></p></footer>
+<footer><p>Kaeru isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p><p><a href="/privacidade">Privacidade</a> · <a href="/changelog">Histórico de versões</a> · <a href="/tft">Echo TFT</a> · <a href="/lol">Echo LoL</a> · <a href="/valorant">Echo Valorant</a> · <a href="https://discord.gg/wSYqN35at">Discord</a></p></footer>
 </main><script src="/metricas.js" defer></script></body></html>
