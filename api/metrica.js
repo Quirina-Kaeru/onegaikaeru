@@ -1,7 +1,7 @@
-// Contagem agregada de cliques (download / discord / loja).
+// Contagem agregada de cliques (download / discord / loja / youtube).
 // Não guarda IP, user-agent, cookie nem identificador: só evento + página,
 // em log estruturado. Agregação durável depende de destino externo aprovado.
-const EVENTOS = new Set(['download', 'discord', 'loja']);
+const EVENTOS = new Set(['download', 'discord', 'loja', 'youtube']);
 export default function handler(req, res) {
   if (req.method !== 'POST') { res.status(405).end(); return; }
   let corpo = req.body;

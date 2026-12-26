@@ -155,7 +155,7 @@ h2 .hl{color:var(--green)} h2 .hc{color:var(--coral2)} h2 .hv{color:var(--violet
 .shot-hint{margin:12px 0 0;color:var(--dim);font-size:.85rem;font-weight:700}
 .thumbs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
 .thumb{appearance:none;width:64px;padding:0;border:0;background:none;color:var(--dim);font:inherit;cursor:pointer}
-.thumb img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;border-radius:12px;border:2px solid var(--line)}
+.thumb img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top center;border-radius:12px;border:2px solid var(--line)}
 .thumb span{display:block;padding-top:6px;font-size:.66rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1.15}
 .thumb[aria-current="true"]{color:var(--ink)}
 .thumb[aria-current="true"] img{border-color:var(--coral);box-shadow:0 8px 22px rgba(255,90,60,.35)}
@@ -216,7 +216,7 @@ footer p{margin:0 0 10px;max-width:78ch}
 
 dialog{border:2px solid var(--line);border-radius:20px;background:var(--bg2);color:var(--ink);padding:14px;max-width:min(94vw,520px)}
 dialog::backdrop{background:rgba(5,2,16,.85)}
-dialog img{border-radius:12px;max-height:78vh;width:100%;object-fit:contain}
+dialog img{border-radius:12px;max-height:78vh;width:100%;height:auto;object-fit:contain}
 dialog .btn{margin-top:12px;width:100%}
 
 /* MELHORIAS 19/12 — diferenciais, TFT, video */
@@ -469,7 +469,7 @@ dialog figcaption b{color:var(--ink);display:block;margin-bottom:2px}
   <section class="wrap" id="telas" aria-labelledby="telas-titulo">
     <p class="eyebrow">03 · Vê o aplicativo</p>
     <h2 id="telas-titulo">O app <span class="hv">nas telas.</span></h2>
-    <p class="lead">Conheça o Kaeru App através das telas reais do Beta 1.0. Estamos preparando uma demonstração em vídeo para mostrar o aplicativo em funcionamento.</p>
+    <p class="lead">Conheça o Kaeru App através das telas reais do Beta 1.0. O vídeo de demonstração, quando entrar, vai ser gravado com o aplicativo real em funcionamento.</p>
     <div class="showcase" id="showcase">
       <div class="shot-tabs" role="group" aria-label="Telas do app e da comunidade">
         <button class="shot-tab" type="button" id="tab-app" aria-pressed="true" data-set="app">NO APP</button>
@@ -552,9 +552,9 @@ dialog figcaption b{color:var(--ink);display:block;margin-bottom:2px}
       <p style="margin:14px 0 0"><a class="btn btn-download btn-small" href="https://drive.google.com/file/d/1oBBle8GXUlyQYXGeS4DF_E8MsgOe7A7u/view?usp=sharing" target="_blank" rel="noopener">BAIXAR O BETA 1.0</a></p></div>
     </div>
     <div class="beta-cols" role="group" aria-label="Informações técnicas do download" style="margin-top:18px">
-      <div class="beta-col"><b>Download</b><ul><li>Kaeru Beta 1.0 — atualizado em 22/12/2026</li><li>Pacote ZIP: 9,4 MB</li><li>APK Android: 6,2 MB</li></ul></div>
+      <div class="beta-col"><b>Download</b><ul><li>Kaeru Beta 1.0 — atualizado em 25/12/2026</li><li>Pacote ZIP: 9,2 MB</li><li>APK Android: 6,0 MB</li></ul></div>
       <div class="beta-col"><b>Requisitos</b><ul><li>Android 7.0 ou mais novo</li><li>Kaeru PC Connector: Windows 10/11, 64 bits</li><li>Celular e PC na mesma rede Wi-Fi de casa para parear</li></ul></div>
-      <div class="beta-col"><b>Antes de baixar</b><ul><li>Baixa só pelo kaeru.sbs e confere a origem</li><li>Compilação atual: APK 4.7 · código 38</li><li>APK fora da Play Store: o Android pode pedir permissão</li><li><a href="/instalacao">Instruções completas e SHA-256</a></li></ul></div>
+      <div class="beta-col"><b>Antes de baixar</b><ul><li>Baixa só pelo kaeru.sbs e confere a origem</li><li>Compilação atual: APK 4.12 · código 43 · Connector 1.6</li><li>APK fora da Play Store: o Android pode pedir permissão</li><li><a href="/instalacao">Instruções completas e SHA-256</a></li></ul></div>
     </div>
   </section>
 
