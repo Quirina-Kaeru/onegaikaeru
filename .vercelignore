@@ -1,3 +1,5 @@
 # Auditoria 23/12/2026: backups locais nunca vão pro deploy público
 *.bak*
 README-interno*
+
+testes/
