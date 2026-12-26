@@ -14,6 +14,7 @@
     if(!evento){
       var href=a.getAttribute('href')||'';
       if(href.indexOf('drive.google.com')>-1)evento='download';
+      else if(href.indexOf('youtube.com')>-1||href.indexOf('youtu.be')>-1)evento='youtube';
       else if(href.indexOf('discord.gg')>-1)evento='discord';
       else if(href==='#loja'||href.indexOf('/loja')>-1)evento='loja';
     }
